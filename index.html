@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juan Kim, PhD candidate in Biostatistics and Computing at Yonsei University. Research in statistical genomics, bioinformatics, and dynamic network modeling.">
+  <title>Juan Kim · Biostatistics &amp; Computing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5ef;
+      --surface: #fcfcf8;
+      --ink: #182922;
+      --muted: #4d635a;
+      --line: #c9d5ca;
+      --accent: #136655;
+      --dark: #102d27;
+      --mint: #b9f1c6;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    h1, h2, h3, p, figure { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .23em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .site { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+    .top { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .wordmark { font-weight: 750; letter-spacing: -.035em; }
+    .top nav { display: flex; gap: clamp(13px, 3vw, 36px); }
+    .top nav a { font: .75rem var(--mono); text-decoration: none; color: var(--muted); }
+    .top nav a:hover { text-decoration: underline; }
+    main { padding-block: clamp(28px, 5vw, 56px); }
+    .hero { display: grid; grid-template-columns: 1.1fr minmax(0, 1fr); gap: clamp(24px, 5vw, 62px); align-items: center; margin-bottom: clamp(34px, 5vw, 57px); }
+    .meta { font: .73rem/1.5 var(--mono); letter-spacing: .035em; color: var(--muted); }
+    .hero h1 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: .95; letter-spacing: -.062em; margin: 12px 0 18px; }
+    .intro { font-size: clamp(1.05rem, 2vw, 1.31rem); line-height: 1.45; font-weight: 550; max-width: 31ch; }
+    .description { max-width: 49ch; color: var(--muted); margin-top: 13px; }
+    .topics { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
+    .topics li { border: 1px solid var(--line); border-radius: 100px; padding: 4px 9px; font: .72rem/1.5 var(--mono); color: var(--accent); }
+    .hero-figure {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 34% minmax(0, 1fr);
+      grid-template-rows: repeat(2, 1fr) auto;
+      align-items: end;
+      padding: 0 clamp(7px, 2vw, 20px) 11px;
+      background: radial-gradient(ellipse at 50% 44%, #27544a, var(--dark) 76%);
+      color: #deeee4;
+      border: 1px solid #235449;
+      border-radius: 20px;
+      aspect-ratio: 1.46;
+      min-height: 230px;
+      overflow: hidden;
+    }
+    .hero-figure .motif-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    .portrait {
+      grid-area: 1 / 2 / 3 / 3;
+      place-self: center;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 413 / 531;
+      object-fit: cover;
+      border-radius: 46% 46% 10% 10% / 33% 33% 8% 8%;
+      border: 1px solid #b9f1c6;
+      box-shadow: 0 9px 30px #071b18ad;
+    }
+    .motif {
+      display: grid;
+      justify-items: center;
+      align-self: center;
+      gap: 8px;
+      width: min(100%, 112px);
+      justify-self: center;
+      color: #dcf4e6;
+      text-align: center;
+      font: clamp(.65rem, 1.05vw, .76rem)/1.35 var(--mono);
+    }
+    .motif canvas { display: block; width: 100%; aspect-ratio: 112 / 78; }
+    .motif.cells { grid-area: 1 / 1; }
+    .motif.trees { grid-area: 1 / 3; }
+    .motif.microbes { grid-area: 2 / 1; }
+    .motif.omics { grid-area: 2 / 3; }
+    .hero-figure figcaption {
+      grid-area: 3 / 1 / 4 / -1;
+      text-align: center;
+      border-top: 1px solid #456c5b;
+      padding-top: 8px;
+      color: var(--mint);
+      font: .73rem/1.3 var(--mono);
+      letter-spacing: .08em;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    details { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: clip; scroll-margin-top: 12px; }
+    details.feature { grid-column: span 2; background: #e4efe3; }
+    summary { position: relative; display: grid; align-content: end; min-height: 133px; gap: 5px; padding: 21px 53px 19px 20px; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline-offset: -5px; }
+    details[open] summary { border-bottom: 1px solid var(--line); }
+    summary:hover { background: #1366550c; }
+    summary::after { content: "+"; position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: 1rem var(--mono); }
+    details[open] summary::after { content: "−"; }
+    .card-title { font-size: 1.42rem; font-weight: 730; letter-spacing: -.055em; line-height: 1.15; }
+    .card-subtitle { color: var(--muted); line-height: 1.4; font-size: .92rem; }
+    .content { padding: 0 20px 20px; overflow-wrap: anywhere; }
+    .item { padding-top: 16px; }
+    .item + .item { border-top: 1px solid var(--line); margin-top: 15px; }
+    .item h3 { font-size: 1rem; line-height: 1.45; margin: 3px 0; }
+    .item p { color: var(--muted); font-size: .91rem; }
+    .item .citation { margin-top: 7px; }
+    .item .citation a { display: inline; }
+    .item a { display: inline-block; margin-top: 5px; font-size: .9rem; }
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 14px 30px;
+      border-top: 1px solid var(--line);
+      padding-block: 21px 27px;
+    }
+    .site-footer h2 { font-size: 1.2rem; letter-spacing: -.035em; }
+    .site-footer p { color: var(--muted); font: .75rem/1.5 var(--mono); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+    .contact-links li { font-size: .91rem; overflow-wrap: anywhere; }
+    @media (max-width: 800px) {
+      .hero { gap: 24px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .site { width: calc(100% - 30px); }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .top { min-height: 57px; }
+    }
+    @media (max-width: 430px) {
+      .cards { grid-template-columns: minmax(0, 1fr); }
+      details.feature { grid-column: auto; }
+      summary { min-height: 93px; padding: 15px 49px 14px 15px; }
+      .top nav { gap: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site top">
+    <span class="wordmark">Juan Kim</span>
+    <nav aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+    </nav>
+  </header>
+
+  <main class="site">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">Juan Kim</h1>
+        <p class="intro">PhD candidate in Biostatistics and Computing</p>
+        <p class="description">I develop statistical and machine learning methods for biological data, with interests in single-cell analysis, microbiomes, and multi-omics.</p>
+        <ul class="topics" aria-label="Research areas">
+          <li>Biostatistics</li><li>Statistical Genomics</li><li>Bioinformatics</li><li>Bayesian Machine Learning</li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <canvas id="research-art" class="motif-backdrop" width="540" height="360" aria-hidden="true"></canvas>
+        <img class="portrait" src="juan-kim.jpg" width="413" height="531" alt="Portrait of Juan Kim">
+        <span class="motif cells"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Single cell</span></span>
+        <span class="motif trees"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Bayesian tree</span></span>
+        <span class="motif microbes"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Microbiome</span></span>
+        <span class="motif omics"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Multi-Omics</span></span>
+        <figcaption>Modeling Biological Complexity</figcaption>
+      </figure>
+    </section>
+
+    <section aria-label="Research and background">
+      <div class="cards">
+        <details class="feature" id="research" name="portfolio">
+          <summary>
+            <span class="card-title">Research</span>
+            <span class="card-subtitle">Bayesian additive regression trees (BART) · Graphical models · Network modeling</span>
+          </summary>
+          <div class="content">
+            <article class="item">
+              <h3>Single-cell phenotyping with patient data</h3>
+              <p>I integrate single-cell RNA sequencing with patient-level data, including bulk RNA sequencing, to identify cell subpopulations associated with patient phenotypes.</p>
+            </article>
+            <article class="item">
+              <h3>Network-informed variable selection with BART</h3>
+              <p>I develop methods that use network information about relationships among predictors to guide variable selection in Bayesian additive regression trees.</p>
+            </article>
+            <article class="item">
+              <h3>Bayesian dynamic networks in cancer proteomics</h3>
+              <p>I developed a Bayesian model to estimate how differences in protein interactions between groups evolve over time.</p>
+              <a href="https://doi.org/10.1186/s12859-026-06371-w">Read the BDDN paper ↗</a>
+            </article>
+            <article class="item">
+              <h3>Graphical models for longitudinal and sparse data</h3>
+              <p>Research on time-varying dependency networks and tensor graphical model estimation for zero-inflated count data.</p>
+            </article>
+            <article class="item">
+              <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
+              <h3>Probiotic spray and the vaginal microbiome</h3>
+              <p>I contributed to a study of how a probiotic spray affects the vaginal microbiome during pregnancy.</p>
+            </article>
+            <article class="item">
+              <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
+              <h3>Vaginal microbiome in preterm and term births</h3>
+              <p>I compared the vaginal microbiomes of participants who delivered preterm and at term. The analysis covered genus, species, and subspecies, as well as metagenome-assembled genomes (MAGs) and pangenomes.</p>
+            </article>
+          </div>
+        </details>
+
+        <details id="education" name="portfolio">
+          <summary><span class="card-title">Education</span><span class="card-subtitle">PhD Candidate</span></summary>
+          <div class="content">
+            <article class="item"><p class="meta">2023–present</p><h3>Yonsei University</h3><p>PhD in Biostatistics and Computing, in progress<br>Advisor: Min Jin Ha</p></article>
+            <article class="item"><p class="meta">2022–2023</p><h3>SUNY Korea, Stony Brook University</h3><p>MS in Applied Mathematics and Statistics, Statistics track<br>Advisor: Hyunwook Koh</p></article>
+            <article class="item"><p class="meta">2019–2022</p><h3>SUNY Korea, Stony Brook University</h3><p>BS in Applied Mathematics and Statistics<br>BS in Technological Systems Management<br>Minor in Engineering and Technology Entrepreneurship</p></article>
+          </div>
+        </details>
+
+        <details id="publications" name="portfolio">
+          <summary><span class="card-title">Publications &amp; Talks</span><span class="card-subtitle">2 publications · 2 talks · 2 posters</span></summary>
+          <div class="content">
+            <article class="item">
+              <p class="meta">Journal article · 2026</p>
+              <h3>Exploratory pilot study of a spray-type probiotic delivery system for vaginal health in women at risk for bacterial vaginosis</h3>
+              <p class="citation">Park, S., <strong>Kim, J.</strong>, You, Y.-A., Hur, Y. M., Jung, Y., Lee, G., Son, D., Lee, H. N., Ha, M. J., &amp; Kim, Y. J. (2026). Exploratory pilot study of a spray-type probiotic delivery system for vaginal health in women at risk for bacterial vaginosis. <i>Scientific Reports</i>. Advance online publication. <a href="https://doi.org/10.1038/s41598-026-74965-8">10.1038/s41598-026-74965-8</a></p>
+            </article>
+            <article class="item">
+              <p class="meta">Journal article · 2026</p>
+              <h3>BDDN: Bayesian Dynamic Differential Network Analysis in Cancer Proteomics</h3>
+              <p class="citation"><strong>Kim, J.</strong>, Lee, D., Park, J., Jin, I. H., &amp; Ha, M. J. (2026). BDDN: Bayesian dynamic differential network analysis in cancer proteomics. <i>BMC Bioinformatics, 27</i>, Article 78. <a href="https://doi.org/10.1186/s12859-026-06371-w">10.1186/s12859-026-06371-w</a></p>
+            </article>
+            <article class="item"><p class="meta">Oral presentation · <time datetime="2026-07">July 2026</time></p><h3>Robust Tensor Graphical Model Estimation for Zero-Inflated Count Data</h3><p>Korean Statistical Society Summer Conference</p></article>
+            <article class="item">
+              <p class="meta">Oral presentation · <time datetime="2024-12">December 2024</time></p>
+              <h3>Role of Maternal Depression and Network Trajectories on Internet Addiction in Korean Youth</h3>
+              <p>Juan Kim, Sangjin Lee, Jinhyun Kim, and Min Jin Ha. Korean Data Analysis Society.</p>
+              <a href="https://kdas.or.kr/homepage/boardMedia/162982#page=36">Conference proceedings ↗</a>
+            </article>
+            <article class="item"><p class="meta">Poster · <time datetime="2025-06">June 2025</time></p><h3>A Generalized Correlation-based Framework for Identifying Phenotype-associated Cell Subpopulations</h3><p>Korean Statistical Society Summer Conference</p></article>
+            <article class="item"><p class="meta">Poster · <time datetime="2024-12">December 2024</time></p><h3>Longitudinal Network Modeling in the Framework of Dependency Network</h3><p>Korean Statistical Society Winter Conference</p></article>
+          </div>
+        </details>
+
+        <details id="experience" name="portfolio">
+          <summary><span class="card-title">Experience</span><span class="card-subtitle">Research &amp; awards</span></summary>
+          <div class="content">
+            <article class="item"><p class="meta">2023–present</p><h3>Research Assistant · Yonsei University</h3><p>Statistical methods for omics and longitudinal data, with applications to cancer proteomics and cohort microbiome analysis.</p></article>
+            <article class="item"><p class="meta">2021–2023</p><h3>Research Assistant · SUNY Korea</h3><p>Microbiome diversity analysis and R/Shiny development for functional annotation.</p></article>
+            <article class="item"><h3>Selected awards</h3><p>Third place in poster presentation, Korean Statistical Society. Academic Prestige Scholarship, SUNY Korea.</p></article>
+          </div>
+        </details>
+
+        <details id="skills" name="portfolio">
+          <summary><span class="card-title">Skills</span><span class="card-subtitle">R · Python · Rcpp · Shiny</span></summary>
+          <div class="content">
+            <article class="item"><h3>R &amp; Python</h3><p>Statistical analysis, bioinformatics, and machine learning.</p></article>
+            <article class="item"><h3>Rcpp</h3><p>Integrating C++ with R for computationally intensive tasks.</p></article>
+            <article class="item"><h3>Shiny</h3><p>Interactive R applications, including a functional annotation tool.</p></article>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site site-footer" id="contact">
+    <div>
+      <h2>Contact</h2>
+      <p>Juan Kim · Yonsei University</p>
+    </div>
+    <ul class="contact-links" aria-label="Contact links">
+      <li>karis3927202@gmail.com</li>
+      <li><a href="https://www.linkedin.com/in/juan-kim-901574118/">linkedin.com/in/juan-kim-901574118</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    function drawLine(context, points, color, width = 1) {
+      context.beginPath();
+      context.moveTo(...points[0]);
+      for (const point of points.slice(1)) context.lineTo(...point);
+      context.strokeStyle = color;
+      context.lineWidth = width;
+      context.stroke();
+    }
+
+    function drawSingleCells(context) {
+      const clusters = [
+        { x: 86, y: 66, color: '#a7eac6' },
+        { x: 123, y: 86, color: '#efbb89' },
+        { x: 70, y: 104, color: '#7ec4d4' }
+      ];
+
+      for (const { x, y, color } of clusters) {
+        for (let index = 0; index < 25; index++) {
+          const angle = index * 2.39996;
+          const radius = Math.sqrt(index) * 4.2;
+          context.beginPath();
+          context.arc(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius * .8, index % 5 === 0 ? 2.3 : 1.5, 0, Math.PI * 2);
+          context.fillStyle = color;
+          context.fill();
+        }
+      }
+    }
+
+    function drawBayesianTree(context) {
+      const nodes = [[445, 38], [417, 70], [472, 70], [399, 106], [432, 106], [455, 106], [490, 106]];
+      for (const [parent, child] of [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]) {
+        const [x, y] = nodes[parent];
+        const [nextX, nextY] = nodes[child];
+        drawLine(context, [[x, y], [x, y + 13], [nextX, y + 13], [nextX, nextY]], '#66a39a', 1.5);
+      }
+      nodes.forEach(([x, y], index) => {
+        context.beginPath();
+        context.arc(x, y, index < 3 ? 4.6 : 3.8, 0, Math.PI * 2);
+        context.fillStyle = index < 3 ? '#99d8bf' : '#f0c791';
+        context.fill();
+      });
+    }
+
+    function drawMicrobiome(context) {
+      const microbes = [
+        [72, 212, -.6, '#99d8bf'], [105, 199, .35, '#f0c791'],
+        [128, 220, -.82, '#8ed0e0'], [85, 240, .7, '#f0c791'],
+        [120, 250, -.4, '#99d8bf'], [58, 253, .36, '#8ed0e0']
+      ];
+
+      for (const [x, y, angle, color] of microbes) {
+        context.save();
+        context.translate(x, y);
+        context.rotate(angle);
+        context.beginPath();
+        context.roundRect(-11, -4.5, 22, 9, 4.5);
+        context.strokeStyle = color;
+        context.lineWidth = 1.6;
+        context.stroke();
+        context.fillStyle = color;
+        for (const offset of [-5, 0, 5]) context.fillRect(offset, -1, 1.5, 2);
+        context.restore();
+      }
+    }
+
+    function drawOmicsProfiles(context) {
+      const palette = ['#4c7d70', '#76bfab', '#b1e5b8', '#deba84'];
+      for (let row = 0; row < 6; row++) {
+        for (let column = 0; column < 11; column++) {
+          const value = Math.sin((column - row) * .86) + Math.cos(column * .8 + row);
+          const colorIndex = Math.min(3, Math.floor((value + 2) * .99));
+          context.fillStyle = palette[colorIndex];
+          context.fillRect(399 + column * 8.5, 203 + row * 8.5, 7, 7);
+        }
+      }
+      drawLine(context, [[398, 265], [415, 265], [415, 258], [435, 258], [435, 268], [456, 268], [456, 260], [486, 260]], '#a1dec0', 1.4);
+    }
+
+    function drawBackdrop(context) {
+      for (let x = 22; x < 540; x += 22) drawLine(context, [[x, 0], [x, 360]], '#547f713c');
+      for (let y = 22; y < 360; y += 22) drawLine(context, [[0, y], [540, y]], '#547f713c');
+
+      for (const radius of [109, 126]) {
+        context.beginPath();
+        context.arc(270, 169, radius, 0, Math.PI * 2);
+        context.strokeStyle = '#81bea451';
+        context.stroke();
+      }
+    }
+
+    const art = [
+      ['#research-art', 540, 360, drawBackdrop, 0, 0],
+      ['.cells canvas', 112, 78, drawSingleCells, -40.5, -45],
+      ['.trees canvas', 112, 78, drawBayesianTree, -388.5, -32],
+      ['.microbes canvas', 112, 78, drawMicrobiome, -37, -184],
+      ['.omics canvas', 112, 78, drawOmicsProfiles, -387, -190]
+    ];
+
+    function drawResearchArt() {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      for (const [selector, baseWidth, baseHeight, draw, x, y] of art) {
+        const canvas = document.querySelector(selector);
+        const context = canvas.getContext('2d');
+        if (!context) continue;
+        const { width, height } = canvas.getBoundingClientRect();
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        context.setTransform(canvas.width / baseWidth, 0, 0, canvas.height / baseHeight, 0, 0);
+        context.translate(x, y);
+        draw(context);
+      }
+    }
+
+    drawResearchArt();
+    new ResizeObserver(drawResearchArt).observe(document.querySelector('.hero-figure'));
+
+    function openLinkedCard() {
+      const card = document.getElementById(window.location.hash.slice(1));
+      if (card instanceof HTMLDetailsElement) card.open = true;
+    }
+
+    window.addEventListener('hashchange', openLinkedCard);
+    for (const link of document.querySelectorAll('nav a')) {
+      link.addEventListener('click', () => {
+        const card = document.getElementById(link.hash.slice(1));
+        if (card instanceof HTMLDetailsElement) card.open = true;
+      });
+    }
+
+    openLinkedCard();
+  </script>
+</body>
+</html>
