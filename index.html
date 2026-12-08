@@ -5,157 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Juan Kim, PhD candidate in Biostatistics and Computing at Yonsei University. Research in statistical genomics, bioinformatics, and dynamic network modeling.">
   <title>Juan Kim · Biostatistics &amp; Computing</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f4f5ef;
-      --surface: #fcfcf8;
-      --ink: #182922;
-      --muted: #4d635a;
-      --line: #c9d5ca;
-      --accent: #136655;
-      --dark: #102d27;
-      --mint: #b9f1c6;
-      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
-    h1, h2, h3, p, figure { margin: 0; }
-    a { color: var(--accent); text-underline-offset: .23em; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .site { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
-    .top { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
-    .wordmark { font-weight: 750; letter-spacing: -.035em; }
-    .top nav { display: flex; gap: clamp(13px, 3vw, 36px); }
-    .top nav a { font: .75rem var(--mono); text-decoration: none; color: var(--muted); }
-    .top nav a:hover { text-decoration: underline; }
-    main { padding-block: clamp(28px, 5vw, 56px); }
-    .hero { display: grid; grid-template-columns: 1.1fr minmax(0, 1fr); gap: clamp(24px, 5vw, 62px); align-items: center; margin-bottom: clamp(34px, 5vw, 57px); }
-    .meta { font: .73rem/1.5 var(--mono); letter-spacing: .035em; color: var(--muted); }
-    .hero h1 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: .95; letter-spacing: -.062em; margin: 12px 0 18px; }
-    .intro { font-size: clamp(1.05rem, 2vw, 1.31rem); line-height: 1.45; font-weight: 550; max-width: 31ch; }
-    .description { max-width: 49ch; color: var(--muted); margin-top: 13px; }
-    .topics { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
-    .topics li { border: 1px solid var(--line); border-radius: 100px; padding: 4px 9px; font: .72rem/1.5 var(--mono); color: var(--accent); }
-    .hero-figure {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 34% minmax(0, 1fr);
-      grid-template-rows: repeat(2, 1fr) auto;
-      align-items: end;
-      padding: 0 clamp(7px, 2vw, 20px) 11px;
-      background: radial-gradient(ellipse at 50% 44%, #27544a, var(--dark) 76%);
-      color: #deeee4;
-      border: 1px solid #235449;
-      border-radius: 20px;
-      aspect-ratio: 1.46;
-      min-height: 230px;
-      overflow: hidden;
-    }
-    .hero-figure .motif-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-    .portrait {
-      grid-area: 1 / 2 / 3 / 3;
-      place-self: center;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 413 / 531;
-      object-fit: cover;
-      border-radius: 46% 46% 10% 10% / 33% 33% 8% 8%;
-      border: 1px solid #b9f1c6;
-      box-shadow: 0 9px 30px #071b18ad;
-    }
-    .motif {
-      display: grid;
-      justify-items: center;
-      align-self: center;
-      gap: 8px;
-      width: min(100%, 112px);
-      justify-self: center;
-      color: #dcf4e6;
-      text-align: center;
-      font: clamp(.65rem, 1.05vw, .76rem)/1.35 var(--mono);
-    }
-    .motif canvas { display: block; width: 100%; aspect-ratio: 112 / 78; }
-    .motif.cells { grid-area: 1 / 1; }
-    .motif.trees { grid-area: 1 / 3; }
-    .motif.microbes { grid-area: 2 / 1; }
-    .motif.omics { grid-area: 2 / 3; }
-    .hero-figure figcaption {
-      grid-area: 3 / 1 / 4 / -1;
-      text-align: center;
-      border-top: 1px solid #456c5b;
-      padding-top: 8px;
-      color: var(--mint);
-      font: .73rem/1.3 var(--mono);
-      letter-spacing: .08em;
-    }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    details { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: clip; scroll-margin-top: 12px; }
-    details.feature { grid-column: span 2; background: #e4efe3; }
-    summary { position: relative; display: grid; align-content: end; min-height: 133px; gap: 5px; padding: 21px 53px 19px 20px; cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary:focus-visible { outline-offset: -5px; }
-    details[open] summary { border-bottom: 1px solid var(--line); }
-    summary:hover { background: #1366550c; }
-    summary::after { content: "+"; position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: 1rem var(--mono); }
-    details[open] summary::after { content: "−"; }
-    .card-title { font-size: 1.42rem; font-weight: 730; letter-spacing: -.055em; line-height: 1.15; }
-    .card-subtitle { color: var(--muted); line-height: 1.4; font-size: .92rem; }
-    .content { padding: 0 20px 20px; overflow-wrap: anywhere; }
-    .item { padding-top: 16px; }
-    .item + .item { border-top: 1px solid var(--line); margin-top: 15px; }
-    .item h3 { font-size: 1rem; line-height: 1.45; margin: 3px 0; }
-    .item p { color: var(--muted); font-size: .91rem; }
-    .item .citation { margin-top: 7px; }
-    .item .citation a { display: inline; }
-    .item a { display: inline-block; margin-top: 5px; font-size: .9rem; }
-    .site-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: end;
-      gap: 14px 30px;
-      border-top: 1px solid var(--line);
-      padding-block: 21px 27px;
-    }
-    .site-footer h2 { font-size: 1.2rem; letter-spacing: -.035em; }
-    .site-footer p { color: var(--muted); font: .75rem/1.5 var(--mono); }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
-    .contact-links li { font-size: .91rem; overflow-wrap: anywhere; }
-    @media (max-width: 800px) {
-      .hero { gap: 24px; }
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .site { width: calc(100% - 30px); }
-      .hero { grid-template-columns: minmax(0, 1fr); }
-      .top { min-height: 57px; }
-    }
-    @media (max-width: 430px) {
-      .cards { grid-template-columns: minmax(0, 1fr); }
-      details.feature { grid-column: auto; }
-      summary { min-height: 93px; padding: 15px 49px 14px 15px; }
-      .top nav { gap: 11px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site top">
-    <span class="wordmark">Juan Kim</span>
+    <a class="wordmark" href="./">Juan Kim</a>
     <nav aria-label="Main navigation">
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#education">Education</a>
+      <a href="research.html">Research</a>
+      <a href="education.html">Education</a>
+      <a href="publications.html">Publications</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html">Skills</a>
     </nav>
   </header>
 
   <main class="site">
-    <section class="hero" aria-labelledby="name">
+    <section class="hero" aria-labelledby="research-heading">
       <div>
-        <h1 id="name">Juan Kim</h1>
+        <h1 id="research-heading">Statistical methods for biological data</h1>
         <p class="intro">PhD candidate in Biostatistics and Computing</p>
-        <p class="description">I develop statistical and machine learning methods for biological data, with interests in single-cell analysis, microbiomes, and multi-omics.</p>
+        <p class="description">I study how cell populations relate to patient traits and how molecular networks change over time.</p>
         <ul class="topics" aria-label="Research areas">
           <li>Biostatistics</li><li>Statistical Genomics</li><li>Bioinformatics</li><li>Bayesian Machine Learning</li>
         </ul>
@@ -173,93 +42,31 @@
 
     <section aria-label="Research and background">
       <div class="cards">
-        <details class="feature" id="research" name="portfolio">
-          <summary>
-            <span class="card-title">Research</span>
-            <span class="card-subtitle">Bayesian additive regression trees (BART) · Graphical models · Network modeling</span>
-          </summary>
-          <div class="content">
-            <article class="item">
-              <h3>Single-cell phenotyping with patient data</h3>
-              <p>I integrate single-cell RNA sequencing with patient-level data, including bulk RNA sequencing, to identify cell subpopulations associated with patient phenotypes.</p>
-            </article>
-            <article class="item">
-              <h3>Network-informed variable selection with BART</h3>
-              <p>I develop methods that use network information about relationships among predictors to guide variable selection in Bayesian additive regression trees.</p>
-            </article>
-            <article class="item">
-              <h3>Bayesian dynamic networks in cancer proteomics</h3>
-              <p>I developed a Bayesian model to estimate how differences in protein interactions between groups evolve over time.</p>
-              <a href="https://doi.org/10.1186/s12859-026-06371-w">Read the BDDN paper ↗</a>
-            </article>
-            <article class="item">
-              <h3>Graphical models for longitudinal and sparse data</h3>
-              <p>Research on time-varying dependency networks and tensor graphical model estimation for zero-inflated count data.</p>
-            </article>
-            <article class="item">
-              <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
-              <h3>Probiotic spray and the vaginal microbiome</h3>
-              <p>I contributed to a study of how a probiotic spray affects the vaginal microbiome during pregnancy.</p>
-            </article>
-            <article class="item">
-              <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
-              <h3>Vaginal microbiome in preterm and term births</h3>
-              <p>I compared the vaginal microbiomes of participants who delivered preterm and at term. The analysis covered genus, species, and subspecies, as well as metagenome-assembled genomes (MAGs) and pangenomes.</p>
-            </article>
-          </div>
-        </details>
-
-        <details id="education" name="portfolio">
-          <summary><span class="card-title">Education</span><span class="card-subtitle">PhD Candidate</span></summary>
-          <div class="content">
-            <article class="item"><p class="meta">2023–present</p><h3>Yonsei University</h3><p>PhD in Biostatistics and Computing, in progress<br>Advisor: Min Jin Ha</p></article>
-            <article class="item"><p class="meta">2022–2023</p><h3>SUNY Korea, Stony Brook University</h3><p>MS in Applied Mathematics and Statistics, Statistics track<br>Advisor: Hyunwook Koh</p></article>
-            <article class="item"><p class="meta">2019–2022</p><h3>SUNY Korea, Stony Brook University</h3><p>BS in Applied Mathematics and Statistics<br>BS in Technological Systems Management<br>Minor in Engineering and Technology Entrepreneurship</p></article>
-          </div>
-        </details>
-
-        <details id="publications" name="portfolio">
-          <summary><span class="card-title">Publications &amp; Talks</span><span class="card-subtitle">2 publications · 2 talks · 2 posters</span></summary>
-          <div class="content">
-            <article class="item">
-              <p class="meta">Journal article · 2026</p>
-              <h3>Exploratory pilot study of a spray-type probiotic delivery system for vaginal health in women at risk for bacterial vaginosis</h3>
-              <p class="citation">Park, S., <strong>Kim, J.</strong>, You, Y.-A., Hur, Y. M., Jung, Y., Lee, G., Son, D., Lee, H. N., Ha, M. J., &amp; Kim, Y. J. (2026). Exploratory pilot study of a spray-type probiotic delivery system for vaginal health in women at risk for bacterial vaginosis. <i>Scientific Reports</i>. Advance online publication. <a href="https://doi.org/10.1038/s41598-026-74965-8">10.1038/s41598-026-74965-8</a></p>
-            </article>
-            <article class="item">
-              <p class="meta">Journal article · 2026</p>
-              <h3>BDDN: Bayesian Dynamic Differential Network Analysis in Cancer Proteomics</h3>
-              <p class="citation"><strong>Kim, J.</strong>, Lee, D., Park, J., Jin, I. H., &amp; Ha, M. J. (2026). BDDN: Bayesian dynamic differential network analysis in cancer proteomics. <i>BMC Bioinformatics, 27</i>, Article 78. <a href="https://doi.org/10.1186/s12859-026-06371-w">10.1186/s12859-026-06371-w</a></p>
-            </article>
-            <article class="item"><p class="meta">Oral presentation · <time datetime="2026-07">July 2026</time></p><h3>Robust Tensor Graphical Model Estimation for Zero-Inflated Count Data</h3><p>Korean Statistical Society Summer Conference</p></article>
-            <article class="item">
-              <p class="meta">Oral presentation · <time datetime="2024-12">December 2024</time></p>
-              <h3>Role of Maternal Depression and Network Trajectories on Internet Addiction in Korean Youth</h3>
-              <p>Juan Kim, Sangjin Lee, Jinhyun Kim, and Min Jin Ha. Korean Data Analysis Society.</p>
-              <a href="https://kdas.or.kr/homepage/boardMedia/162982#page=36">Conference proceedings ↗</a>
-            </article>
-            <article class="item"><p class="meta">Poster · <time datetime="2025-06">June 2025</time></p><h3>A Generalized Correlation-based Framework for Identifying Phenotype-associated Cell Subpopulations</h3><p>Korean Statistical Society Summer Conference</p></article>
-            <article class="item"><p class="meta">Poster · <time datetime="2024-12">December 2024</time></p><h3>Longitudinal Network Modeling in the Framework of Dependency Network</h3><p>Korean Statistical Society Winter Conference</p></article>
-          </div>
-        </details>
-
-        <details id="experience" name="portfolio">
-          <summary><span class="card-title">Experience</span><span class="card-subtitle">Research &amp; awards</span></summary>
-          <div class="content">
-            <article class="item"><p class="meta">2023–present</p><h3>Research Assistant · Yonsei University</h3><p>Statistical methods for omics and longitudinal data, with applications to cancer proteomics and cohort microbiome analysis.</p></article>
-            <article class="item"><p class="meta">2021–2023</p><h3>Research Assistant · SUNY Korea</h3><p>Microbiome diversity analysis and R/Shiny development for functional annotation.</p></article>
-            <article class="item"><h3>Selected awards</h3><p>Third place in poster presentation, Korean Statistical Society. Academic Prestige Scholarship, SUNY Korea.</p></article>
-          </div>
-        </details>
-
-        <details id="skills" name="portfolio">
-          <summary><span class="card-title">Skills</span><span class="card-subtitle">R · Python · Rcpp · Shiny</span></summary>
-          <div class="content">
-            <article class="item"><h3>R &amp; Python</h3><p>Statistical analysis, bioinformatics, and machine learning.</p></article>
-            <article class="item"><h3>Rcpp</h3><p>Integrating C++ with R for computationally intensive tasks.</p></article>
-            <article class="item"><h3>Shiny</h3><p>Interactive R applications, including a functional annotation tool.</p></article>
-          </div>
-        </details>
+        <a class="home-card feature" href="research.html">
+          <h2 class="card-title">Research</h2>
+          <p class="card-subtitle">Bayesian additive regression trees (BART) · Graphical models · Network modeling</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-card" href="education.html">
+          <h2 class="card-title">Education</h2>
+          <p class="card-subtitle">PhD Candidate</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-card" href="publications.html">
+          <h2 class="card-title">Publications &amp; Talks</h2>
+          <p class="card-subtitle">2 publications · 2 talks · 2 posters</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-card" href="experience.html">
+          <h2 class="card-title">Experience</h2>
+          <p class="card-subtitle">Research &amp; awards</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-card" href="skills.html">
+          <h2 class="card-title">Skills</h2>
+          <p class="card-subtitle">R · Python · Rcpp · Shiny</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   </main>
@@ -270,7 +77,7 @@
       <p>Juan Kim · Yonsei University</p>
     </div>
     <ul class="contact-links" aria-label="Contact links">
-      <li>karis3927202@gmail.com</li>
+      <li>zxs132@yuhs.ac</li>
       <li><a href="https://www.linkedin.com/in/juan-kim-901574118/">linkedin.com/in/juan-kim-901574118</a></li>
     </ul>
   </footer>
@@ -392,20 +199,6 @@
     drawResearchArt();
     new ResizeObserver(drawResearchArt).observe(document.querySelector('.hero-figure'));
 
-    function openLinkedCard() {
-      const card = document.getElementById(window.location.hash.slice(1));
-      if (card instanceof HTMLDetailsElement) card.open = true;
-    }
-
-    window.addEventListener('hashchange', openLinkedCard);
-    for (const link of document.querySelectorAll('nav a')) {
-      link.addEventListener('click', () => {
-        const card = document.getElementById(link.hash.slice(1));
-        if (card instanceof HTMLDetailsElement) card.open = true;
-      });
-    }
-
-    openLinkedCard();
   </script>
 </body>
 </html>
