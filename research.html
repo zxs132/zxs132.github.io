@@ -23,44 +23,75 @@
       <h1>Research</h1>
       <p>Statistical methods for single-cell data, biological networks, and the microbiome.</p>
     </div>
-<div class="profile-list">
-<article class="item">
-              <h2>Single-cell phenotyping with patient data</h2>
-              <p>I integrate single-cell RNA sequencing with patient-level data, including bulk RNA sequencing, to identify cell subpopulations associated with patient phenotypes.</p>
-            </article>
-            <article class="item">
-              <h2>Network-informed variable selection with BART</h2>
-              <p>I develop methods that use network information about relationships among predictors to guide variable selection in Bayesian additive regression trees.</p>
-            </article>
-            <article class="item">
-              <h2>Bayesian dynamic networks in cancer proteomics</h2>
-              <p>Our team developed a Bayesian model to estimate how differences in protein interactions between groups evolve over time.</p>
-              <a href="https://doi.org/10.1186/s12859-026-06371-w">Read the BDDN paper ↗</a>
-            </article>
-            <article class="item">
-              <h2>Graphical models for longitudinal and sparse data</h2>
-              <p>Research on time-varying dependency networks and tensor graphical model estimation for zero-inflated count data.</p>
-            </article>
-            <article class="item">
-              <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
-              <h2>Probiotic spray and the vaginal microbiome</h2>
-              <p>I contributed to a study of symptoms and vaginal microbiome composition before and after probiotic spray use.</p>
-            </article>
-            <article class="item">
-              <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
-              <h2>Vaginal microbiome in preterm and term births</h2>
-              <p>I compared the vaginal microbiomes of participants who delivered preterm and at term. The analysis covered genus, species, and subspecies, as well as metagenome-assembled genomes (MAGs) and pangenomes.</p>
-            </article>
-</div>
+    <div class="profile-list">
+      <article class="item" id="single-cell">
+        <h2>Single-cell phenotyping with patient data</h2>
+        <p>I integrate single-cell RNA sequencing with patient-level data, including bulk RNA sequencing, to identify cell subpopulations associated with patient phenotypes.</p>
+        <figure class="research-figure">
+          <a href="figure-single-cell-results.png"><img src="figure-single-cell-results.png" loading="lazy" alt="Simulation results for selecting phenotype-associated cell populations"></a>
+          <figcaption>Simulation comparing ground-truth cell populations with model predictions. <a href="publications.html#single-cell-poster">Conference poster</a>.</figcaption>
+        </figure>
+      </article>
+      <article class="item" id="network-bart">
+        <h2>Network-informed variable selection with BART</h2>
+        <p>I develop methods that use network information about relationships among predictors to guide variable selection in Bayesian additive regression trees.</p>
+        <figure class="research-figure">
+          <a href="figure-networkbart.png"><img src="figure-networkbart.png" loading="lazy" alt="Boxplots comparing variable-selection precision–recall performance in random and signal-aligned graph simulations"></a>
+          <figcaption>Simulation benchmark comparing variable selection by area under the precision–recall curve (AUPRC). The scenarios differ in how closely the graph aligns with the relevant predictors.</figcaption>
+        </figure>
+      </article>
+      <article class="item" id="bddn">
+        <h2>Bayesian dynamic networks in cancer proteomics</h2>
+        <p>Our team developed a Bayesian model to estimate how differences in protein interactions between groups evolve over time.</p>
+        <figure class="research-figure">
+          <a href="figure-bddn.png"><img src="figure-bddn.png" loading="lazy" alt="Differential protein networks estimated at three time points"></a>
+          <figcaption>Estimated differential protein networks at 8, 24, and 48 hours. <a href="publications.html#bddn">Publication and figure credits</a>.</figcaption>
+        </figure>
+      </article>
+      <article class="item" id="graphical-models">
+        <h2>Graphical models for longitudinal and sparse data</h2>
+        <p>I study time-varying dependency networks and estimate cell and gene networks from zero-inflated count data.</p>
+        <figure class="research-figure">
+          <a href="figure-tensor.png"><img src="figure-tensor.png" loading="lazy" alt="Estimated cell and gene networks from pancreatic single-cell data"></a>
+          <figcaption>Cell and gene networks estimated from pancreatic single-cell RNA-seq. <a href="publications.html#tensor-talk">Conference talk</a>.</figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="figure-maternal.png"><img src="figure-maternal.png" loading="lazy" alt="Estimated longitudinal network connecting variables across three survey waves"></a>
+          <figcaption>Dependency network estimated from three waves of the Panel Study on Korean Children. <a href="publications.html#dependency-poster">Conference poster</a>.</figcaption>
+        </figure>
+      </article>
+      <article class="item" id="probiotic">
+        <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
+        <h2>Probiotic spray and the vaginal microbiome</h2>
+        <p>I contributed to a study of symptoms and vaginal microbiome composition before and after probiotic spray use.</p>
+        <figure class="research-figure">
+          <a href="figure-probiotic.jpg"><img src="figure-probiotic.jpg" loading="lazy" alt="Forest plot of associations between microbial taxa and elevated Nugent scores"></a>
+          <figcaption>Associations between microbial taxa and elevated Nugent scores. <a href="publications.html#probiotic">Publication and figure credits</a>.</figcaption>
+        </figure>
+      </article>
+      <article class="item" id="preterm">
+        <p class="meta">Collaborative research · Ewha Womans University Mokdong Hospital</p>
+        <h2>Vaginal microbiome in preterm and term births</h2>
+        <p>I compared the vaginal microbiomes of participants who delivered preterm and at term, from genus, species, and subspecies profiles to metagenome-assembled genomes (MAGs) and pangenomes.</p>
+        <figure class="research-figure">
+          <a href="figure-preterm-mag.png"><img src="figure-preterm-mag.png" loading="lazy" alt="Stacked bar chart of the number of high-quality MAGs per species in the term and preterm groups"></a>
+          <figcaption>Preliminary analysis. Counts of high-quality MAGs recovered by species and delivery group.</figcaption>
+        </figure>
+      </article>
+    </div>
   </main>
   <footer class="site site-footer" id="contact">
     <div>
       <h2>Contact</h2>
-      <p>Juan Kim · Yonsei University</p>
+      <address class="office-address">
+        <strong>Department office</strong><br>
+        Room 610, New Building, Yonsei University College of Medicine<br>
+        50-1 Yonsei-ro, Seodaemun-gu, Seoul 03722, Republic of Korea
+      </address>
     </div>
     <ul class="contact-links" aria-label="Contact links">
       <li>zxs132@yuhs.ac</li>
-      <li><a href="https://www.linkedin.com/in/juan-kim-901574118/">linkedin.com/in/juan-kim-901574118</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-kim-901574118/">LinkedIn</a></li>
     </ul>
   </footer>
 </body>
