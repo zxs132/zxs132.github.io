@@ -34,7 +34,7 @@
         <img class="portrait" src="juan-kim.jpg" width="413" height="531" alt="Portrait of Juan Kim">
         <span class="motif cells"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Single cell</span></span>
         <span class="motif trees"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Bayesian tree</span></span>
-        <span class="motif microbes"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Microbiome</span></span>
+        <span class="motif network"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Network modeling</span></span>
         <span class="motif omics"><canvas width="112" height="78" aria-hidden="true"></canvas><span>Multi-Omics</span></span>
         <figcaption>Modeling Biological Complexity</figcaption>
       </figure>
@@ -75,8 +75,8 @@
     <div>
       <h2>Contact</h2>
       <address class="office-address">
-        <strong>Department office</strong><br>
-        Room 610, New Building, Yonsei University College of Medicine<br>
+        <strong>Office</strong><br>
+        Room 212, Yonsei University Health System, <span lang="ko">종합관</span><br>
         50-1 Yonsei-ro, Seodaemun-gu, Seoul 03722, Republic of Korea
       </address>
     </div>
@@ -130,25 +130,33 @@
       });
     }
 
-    function drawMicrobiome(context) {
-      const microbes = [
-        [72, 212, -.6, '#99d8bf'], [105, 199, .35, '#f0c791'],
-        [128, 220, -.82, '#8ed0e0'], [85, 240, .7, '#f0c791'],
-        [120, 250, -.4, '#99d8bf'], [58, 253, .36, '#8ed0e0']
+    function drawNetwork(context) {
+      const nodes = [
+        [16, 24, '#8ed0e0', 2.5], [29, 13, '#8ed0e0', 3], [36, 32, '#8ed0e0', 5],
+        [15, 46, '#8ed0e0', 3], [31, 55, '#8ed0e0', 2.5],
+        [82, 15, '#f0c791', 3], [95, 25, '#f0c791', 2.5], [76, 35, '#f0c791', 5],
+        [98, 45, '#f0c791', 3], [86, 53, '#f0c791', 2.5],
+        [56, 50, '#a7eac6', 4.5], [46, 65, '#a7eac6', 3], [65, 69, '#a7eac6', 3]
       ];
-
-      for (const [x, y, angle, color] of microbes) {
-        context.save();
-        context.translate(x, y);
-        context.rotate(angle);
+      const localEdges = [
+        [0, 1], [0, 2], [0, 3], [1, 2], [2, 3], [2, 4], [3, 4],
+        [5, 6], [5, 7], [6, 7], [6, 8], [7, 8], [7, 9], [8, 9],
+        [10, 11], [10, 12], [11, 12]
+      ];
+      for (const [from, to] of localEdges) {
+        drawLine(context, [nodes[from], nodes[to]], nodes[from][2] + '77', 1);
+      }
+      for (const [from, to] of [[2, 7], [2, 10], [7, 10], [4, 11], [9, 12]]) {
+        drawLine(context, [nodes[from], nodes[to]], '#b9f1c6a8', 1.3);
+      }
+      for (const [x, y, color, radius] of nodes) {
         context.beginPath();
-        context.roundRect(-11, -4.5, 22, 9, 4.5);
-        context.strokeStyle = color;
-        context.lineWidth = 1.6;
-        context.stroke();
+        context.arc(x, y, radius, 0, Math.PI * 2);
         context.fillStyle = color;
-        for (const offset of [-5, 0, 5]) context.fillRect(offset, -1, 1.5, 2);
-        context.restore();
+        context.fill();
+        context.strokeStyle = '#19372d';
+        context.lineWidth = 1;
+        context.stroke();
       }
     }
 
@@ -181,7 +189,7 @@
       ['#research-art', 540, 360, drawBackdrop, 0, 0],
       ['.cells canvas', 112, 78, drawSingleCells, -40.5, -45],
       ['.trees canvas', 112, 78, drawBayesianTree, -388.5, -32],
-      ['.microbes canvas', 112, 78, drawMicrobiome, -37, -184],
+      ['.network canvas', 112, 78, drawNetwork, 0, 0],
       ['.omics canvas', 112, 78, drawOmicsProfiles, -387, -190]
     ];
 
