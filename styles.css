@@ -151,7 +151,6 @@ main { padding-block: clamp(28px, 5vw, 56px); }
 }
 .page-header { margin-bottom: 28px; }
 .page-header h1 { font-size: clamp(2.5rem, 6.5vw, 5.2rem); line-height: 1; letter-spacing: -.065em; margin: 10px 0; }
-.page-header p { color: var(--muted); max-width: 60ch; }
 .back-link { font: .77rem var(--mono); }
 .profile-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .profile-list .item, .profile-list .item + .item {
@@ -168,6 +167,7 @@ main { padding-block: clamp(28px, 5vw, 56px); }
 .role-list li + li { margin-top: 4px; }
 .activity-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 28px; font: .81rem var(--mono); }
 .work-group + .work-group { margin-top: 40px; }
+.figure-credits { margin-top: 28px; color: var(--muted); font-size: .79rem; }
 .work-group > h2 { margin-bottom: 11px; font-size: 1.42rem; letter-spacing: -.04em; }
 .work-item { padding: clamp(16px, 3vw, 28px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 .work-item + .work-item { margin-top: 12px; }
